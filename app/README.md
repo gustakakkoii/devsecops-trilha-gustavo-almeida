@@ -6,8 +6,10 @@ trilha de DevSecOps.
 
 ## Como rodar localmente
 
+Requer Node.js 24. Rode os comandos dentro desta pasta (`app/`):
+
 ```bash
-npm install
+npm ci      # instala exatamente as versões do package-lock.json
 npm start
 # API disponível em http://localhost:3000
 ```
@@ -16,8 +18,13 @@ npm start
 
 ```bash
 docker build -t task-api .
-docker run -p 3000:3000 task-api
+docker run --rm -d --name task-api -p 3000:3000 task-api
+curl http://localhost:3000/health
+docker stop task-api
 ```
+
+Exemplos de requisições, testes dos ataques corrigidos e como rodar a pipeline e os scanners:
+seção **Como rodar o projeto** do [README principal](../README.md#como-rodar-o-projeto).
 
 ## Endpoints
 
